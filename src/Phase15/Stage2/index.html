@@ -4,9 +4,14 @@
 header{background:#103b3a}body{background:#f5f6f3;font-size:16px}h1,h2{font-family:Georgia,serif;font-weight:400}button{background:#135e54}section{max-width:100%;overflow:auto}input,select{max-width:100%;font-size:16px}header nav{display:flex;flex-wrap:wrap}pre{overflow:auto}</style>
 <header><div><strong><b>◎</b> &nbsp;Darts Research</strong><nav><a href="/guide" target="_blank">Saved examples & methodology</a><a href="#desk">Forecast</a><a href="#ledger">Ledger</a><a href="/export">Export records ↓</a></nav></div></header>
 <main id="desk"><style>.two>*{min-width:0}#advanced summary{cursor:pointer;padding:12px 0}#advanced .grid,#advanced .two,#mods,#summary{margin:14px 0}#summary article{padding:12px;border:1px solid #87959666;border-radius:10px;overflow-wrap:anywhere}#summary p{margin:6px 0}#form input,#form select{max-width:100%;min-width:0}</style>
-<div class=row><h1>Match forecast</h1><span class=tag>16.2 · Verified players</span></div>
-<form id=form autocomplete=off><section><div class=two id=players></div><datalist id=register></datalist>
-<div class=grid style="margin:16px 0"><label>Tournament<select id=comp></select></label><label>Match date<input type=date required id=date></label><label>Match format<select id=format></select></label></div>
+<div class=row><h1>Match forecast</h1><span class=tag>16.2.1 · Verified players</span></div>
+<form id=form autocomplete=off><section><div id=boot role=status class=warn>Loading verified players… If this persists, reopen the calculator from the launcher.</div>
+<noscript>Enable JavaScript to load the calculator.</noscript>
+<fieldset id=inputs disabled style="border:0;margin:0;padding:0;min-width:0"><div class=two id=players>
+<label>Player A<input required list=register id=findA placeholder="Search verified players"></label>
+<label>Player B<input required list=register id=findB placeholder="Search verified players"></label>
+</div><datalist id=register></datalist>
+<div class=grid style="margin:16px 0"><label>Tournament<select id=comp><option>Players Championship</option></select></label><label>Match date<input type=date required id=date></label><label>Match format<select id=format><option value="legs/11/none">Best of 11 legs</option></select></label></div>
 <small id=rules></small><p>Qualification and profiles default to Automatic. Only eligible players receive representative information.</p>
 <details id=advanced><summary>Advanced settings</summary>
 <button type=button class=alt id=reset>Reset to defaults</button><div class=two id=overrides></div>
@@ -18,7 +23,7 @@ header{background:#103b3a}body{background:#f5f6f3;font-size:16px}h1,h2{font-fami
 <label>First throw<select id=starter><option value="">Unknown</option><option value=0>Player A</option><option value=1>Player B</option></select></label>
 <label>Fixture reference<input id=fixture maxlength=128 placeholder=Automatic></label>
 <label>Scheduled start · UTC<input type=time id=time></label></div>
-<label><input id=confirmed type=checkbox> I verified both identities, start time and scheduled singles rules for prospective recording.</label></details>
+<label><input id=confirmed type=checkbox> I verified both identities, start time and scheduled singles rules for prospective recording.</label></details></fieldset>
 <hr><div class=row><button id=run disabled>Preview forecasts →</button><span id=status></span></div></section></form>
 <div id=error onclick="this.textContent=''"></div>
 <div id=output hidden>
@@ -33,11 +38,26 @@ header{background:#103b3a}body{background:#f5f6f3;font-size:16px}h1,h2{font-fami
 <button id=save onclick="commit()">Commit record</button> <span id=commitMsg></span></section></div>
 <section id=replay hidden><h2>First M3 draw</h2><div id=event></div><button onclick="step(-1)">Back</button> <button onclick="step(1)">Next visit</button><details><summary>Credited points and possible leaves</summary><div id=law></div></details></section><section><details><summary>Update local data & evaluate results</summary><p>Use the private installation folder. Close this service before switching snapshots. The supplied update tools support cumulative World Championship 2027 DFW files. Review identities and dates before activation.</p><p>Drop a file in runtime/Phase15/Stage3/inbox. Follow DATA_SETUP.md for staging, activation and rollback. For batch previews and result reconciliation use scripts/ops.py as described in USER_GUIDE.md.</p></details></section><section id=ledger><div class=row><h2>Forecast ledger</h2><a href="/export">Export JSON ↓</a></div><div id=history></div></section></main>
 <script>
+document.getElementById('date').value=new Date().toISOString().slice(0,10)
+</script>
+<script>
 const $=id=>document.getElementById(id),v=id=>$(id).value,esc=x=>String(x??'').replace(/[&<>"']/g,k=>'&#'+k.charCodeAt(0)+';'),f=(x,d=2)=>x==null?'—':x.toFixed(d),pct=x=>x==null?'—':f(x*100,2)+'%',od=x=>x>0?f(1/x):'—',opt=(id,arr)=>$(id).innerHTML=arr.map(x=>'<option>'+esc(x)+'</option>').join(''),table=(h,b)=>'<div class=scroll><table><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>'+b.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table></div>'
 let meta,rec,models,rows=[],ids=['A','B'],today=new Date().toISOString().slice(0,10),labels={'M1':'M1 / C0','C3':'M3 / C3'},names=[]
 function error(e){$('error').textContent=String(e.message||e)}
 window.onunhandledrejection=e=>error(e.reason)
-async function api(path,x){$('error').textContent='';let q=await fetch('/'+path,x?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)}:{}),r=await q.json();if(!q.ok)throw Error(r.error);return r}
+async function api(path,x){
+ $('error').textContent=''
+ const options=x?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)}:{}
+ const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),path==='forecast'?205000:30000)
+ try{
+  const q=await fetch('/'+path,{...options,cache:'no-store',signal:abort.signal})
+  if([401,403].includes(q.status))throw Error('Access expired. Start Phone Access again on the Mac and use the new address and code.')
+  if(!q.headers.get('content-type')?.includes('application/json'))throw Error('Unexpected response for '+path+' (HTTP '+q.status+'). Check the connection and reopen the calculator.')
+  const r=await q.json()
+  if(!q.ok)throw Error(r.error||'HTTP '+q.status)
+  return r
+ }finally{clearTimeout(timer)}
+}
 async function historyRows(){
  $('history').innerHTML=table(['Fixture','Record','Created · UTC','Status','Overrides'],(await api('history')).map(r=>[r.fixture,r.id,r.created.slice(0,19),r.prospective==null?'Phase 14':r.prospective?'Prospective':'Retrospective',r.overrides?.join(' / ')||(r.overrides?'None':'Legacy')]))
 }
@@ -74,10 +94,11 @@ function reset(){
 }
 async function init(){
  meta=await api('meta')
- if(!meta.versions?.length)throw Error('Restart the updated calculator.')
+ if(meta.uiVersion!=='16.2.1'||!meta.versions?.length||!Array.isArray(meta.players)||!meta.players.length||
+    !meta.players.every(p=>p.verified===true&&p.name&&p.player)||!meta.config?.LEGS?.['Players Championship']?.length||!meta.config.SETS||meta.snapshots?.length!==2)
+  throw Error('This address is running an older or incomplete calculator. On the Mac reopen Launch.command or restart Phone Access. Use the newly opened address instead of this tab.')
  meta.players=meta.players.filter(p=>p.verified===true&&p.name&&!p.name.includes('/')&&!p.player.includes('#pair:')).sort((a,b)=>a.name.localeCompare(b.name))
  $('register').innerHTML=meta.players.map(p=>'<option value="'+esc(p.name)+'"></option>').join('')
- $('players').innerHTML=ids.map(j=>'<label>Player '+j+'<input required list=register id=find'+j+' placeholder="Search verified players"></label>').join('')
  $('overrides').innerHTML=ids.map(j=>'<div><b>Player '+j+'</b><label>Qualification route<select id=path'+j+'></select></label><label>Representative profile<select id=profile'+j+'></select></label><div id=proof'+j+' hidden><label>Dated evidence<input id=source'+j+'></label><label><input type=checkbox id=confirm'+j+'> Verified identity and route, including no current or past Tour Card for international qualifiers</label><label><input type=checkbox id=open'+j+'> Verified first professional PC date or opening Series date</label></div></div>').join('')
  for(let j of ids){
   opt('path'+j,['Automatic','None','International','Q School','Challenge','Development','Series'])
@@ -97,7 +118,10 @@ async function init(){
  $('format').onchange=defaults
  $('date').onchange=()=>{$('cut').value=latest();ids.forEach(clearSide)}
  $('reset').onclick=reset
- $('run').disabled=false;marketOptions();await historyRows()
+ marketOptions()
+ $('inputs').disabled=false;$('run').disabled=false;$('boot').hidden=true
+ historyRows().catch(e=>{$('history').textContent='Ledger unavailable. '+e.message})
+
 }
 function request(){
  let [mode,n,decider]=v('format').split('/'),competition=v('comp'),day=v('date'),confirmed=!!v('time')&&$('confirmed').checked
@@ -113,7 +137,7 @@ function request(){
  count:+v('count'),seed:v('seed')?+v('seed'):null,routes:ids.map(j=>({path:v('path'+j),profile:v('profile'+j),source:v('source'+j),confirm:$('confirm'+j).checked,opening:$('open'+j).checked}))}
 }
 $('form').onsubmit=async e=>{
- e.preventDefault();invalidate();$('run').disabled=true;$('status').textContent='Calculating forecasts…'
+ e.preventDefault();if($('inputs').disabled)return;invalidate();$('run').disabled=true;$('status').textContent='Calculating forecasts…'
  try{$('form').inert=true;rec=await api('forecast',request());render();$('status').textContent='Preview only · no ledger change'}
  catch(x){error(x);$('status').textContent='Review inputs'}
  finally{$('run').disabled=false;$('form').inert=false}
@@ -158,5 +182,10 @@ async function prices(q){let a=await api('prices',{id:rec.id,rows:q});rows=q;$('
 function csv(s){let rows=[],row=[],word='',quoted=false;for(let i=0;i<s.length;i++){let c=s[i];if(c=='"'){if(quoted&&s[i+1]=='"'){i++;word+='"'}else quoted=!quoted}else if(!quoted&&(c==','||c=='\n')){row.push(word.trim());word='';if(c=='\n'){if(row.some(Boolean))rows.push(row);row=[]}}else word+=c}if(quoted)throw Error('Unclosed CSV field');let h=rows.shift();return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])))}
 $('file').onchange=async()=>{let z=$('file').files[0],s=await z.text(),q=z.name.toLowerCase().endsWith('.json')?JSON.parse(s):csv(s+'\n');await prices([...rows,...(Array.isArray(q)?q:q.quotes)]);$('file').value=''}
 async function commit(){let r=await api('commit',{id:rec.id,rows,confirmed:$('future').checked,parent:v('parent'),reason:v('reason')});$('save').disabled=true;$('commitMsg').textContent=(r.prospective?'Prospective':'Retrospective')+' · '+r.id;await historyRows()}
-init()
+init().catch(e=>{
+ $('boot').textContent='Forecasting unavailable. '+e.message+' '
+ let retry=document.createElement('button')
+ retry.type='button';retry.textContent='Retry';retry.onclick=()=>location.reload()
+ $('boot').appendChild(retry)
+})
 </script></html>

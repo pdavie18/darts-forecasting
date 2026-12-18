@@ -116,6 +116,13 @@ def forecast(a):
   r['modelLock']=digest((H/'model_lock.json').read_text())
   if len(cache)>=30:cache.pop(next(iter(cache)))
   cache[r['id']]=r;return r
+# Serve the UI and its metadata from the same process generation on desktop and phone.
+PAGE=(H/'index.html').read_bytes()
+def metadata():
+ root=H/'data'/(H/'data/current').read_text().strip()
+ return dict(uiVersion='16.2.1',versions=selection.options(),players=selected(root),
+             config=json.loads((H/'config.json').read_text()),
+             snapshots=[json.loads((root/k/'manifest.json').read_text()) for k in ['original','expanded']])
 class Handler(BaseHTTPRequestHandler):
  def log_message(self,*a):pass
  def reply(self,x,status=200):
@@ -130,8 +137,10 @@ class Handler(BaseHTTPRequestHandler):
   try:
    if not post:
     if self.path=='/guide':return self.reply((H.parents[2]/'scripts/guide.html').read_bytes())
-    if self.path=='/':return self.reply((H/'index.html').read_bytes())
-    if self.path=='/meta':return self.reply(meta)
+    if self.path=='/':return self.reply(PAGE)
+    if self.path=='/meta':
+     if PAGE!=(H/'index.html').read_bytes():return self.reply(dict(error='Update installed. Restart the calculator and use the new address.'),409)
+     return self.reply(meta)
     if self.path=='/export':return self.reply(book.export())
     if self.path=='/history':
      d=book.export();return self.reply([{k:r.get(k) for k in ('id','fixture','created','prospective','start','parent','overrides')} for r in (d['legacy']+d['forecasts'])[::-1]])
@@ -149,8 +158,7 @@ class Handler(BaseHTTPRequestHandler):
  def do_GET(self):self.handleit()
  def do_POST(self):self.handleit(True)
 if __name__=='__main__':
- root=H/'data'/(H/'data/current').read_text().strip()
- meta=dict(versions=selection.options(),players=selected(root),config=json.loads((H/'config.json').read_text()),snapshots=[json.loads((root/k/'manifest.json').read_text()) for k in ['original','expanded']])
+ meta=metadata()
  book=Book(H/('test.sqlite' if '--test' in sys.argv else 'ledger.sqlite'));book.export()
  server=ThreadingHTTPServer(('127.0.0.1',8152 if '--test' in sys.argv else 0),Handler)
  url='http://127.0.0.1:'+str(server.server_port)+'/';print(url,flush=True)

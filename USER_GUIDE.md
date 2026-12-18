@@ -38,3 +38,13 @@ This appends to the private results chain. Use parent result ID and reason for c
 ### Verified player selection · 16.1
 
 Only reviewed individual IDs appear. Names without sufficient corroboration stay out of the selector even if an archive contains matches. Do not substitute a similar spelling when a player is unavailable. Ask the custodian to review the original event, country and source register. Regenerate uncommitted previews after updating. Historical records retain their original IDs.
+
+### Restarting after an update · 16.2.1
+
+Use Launch.command and the new address it opens. Closing a browser tab alone does not restart the server. An older server can still hold a previous register in memory. If a version warning appears, stop that session and reopen the launcher. The form remains disabled until the verified register and snapshot choices load.
+
+For optional phone access on a private installation with cloudflared installed, run the following from the repository root.
+
+    .venv/bin/python -B Phone/share.py --12h
+
+Confirm sharing only when ready. Cloudflare relays traffic. Use the fresh HTTPS address and single-use code displayed on your Mac. Keep them private. Stop sharing with Control-C. This uses a separate phone ledger. Keep any existing phone ledger in its original location and continue to use its original launcher. Never add private data to Git.
