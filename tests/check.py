@@ -29,9 +29,18 @@ if ref:
  print('16 archived structural distributions reproduced from saved draws')
 # Archived first historical demo uses the prior operational snapshot.
 root=o/'data/c3071e3d4aa3ed5a'
-old=w.Operational(root/'original')
+# Test the preserved 16.0 reference in its original, unmerged archive.
+old=w.ad.Archive(root/'original')
 ids=['pcp_06c6360c4d636ec3','new_6879c871f33c0955ca6a']
-old.registry=ar[1].registry
+old.registry={p['player']:p for p in json.loads((root/'players.json').read_text())}
+verified=service.selected(o/'data'/manifest['version'])
+assert [p['name'] for p in verified if p['name'].casefold().startswith('luke hum')]==['Luke Humphries']
+for archive in ar:
+ assert set(archive.registry)=={p['player'] for p in verified}
+ assert not set(w.identity16.links).intersection(archive.ids)
+ assert archive.h[archive.h.player=='pcp_c1ad90f229ed979d'].n.sum()==33930
+ assert 'E192#5' not in archive.registry
+
 date=dt.date(2026,12,16)
 p,x,sn,last=old.profile(tuple(ids),date,date,'World Championship',5,5,True)
 k=w.ad.kernel(w.m3.P,x,sn,5)

@@ -79,11 +79,13 @@ class Book:
    same=[u for u in rows if u['fixture']==r['fixture']]
    if link or same:
     check(same and link==same[-1]['id'] and reason.strip(),'Link the latest forecast for this fixture and give a reason.')
+   check(not confirmed or (r['request'].get('scheduleConfirmed') is True and not r['request'].get('dateOnly') and not r['request'].get('previewOnly')),'Confirm the start and schedule in Advanced settings and recalculate.')
    stamp=now();start=instant(r['start'])
    check(not confirmed or r['cutoff']>='2026-12-17','Operational history release requires a cutoff of 17 December 2026 or later.')
    check(not confirmed or not any(u['fixture']==r['fixture'] for u in self.read(db,'results')[0]),'Result already recorded')
    prospective=confirmed is True and instant(r['created'])<=stamp<start and all(x['pre_start'] for x in data) and all(x['prospective'] and stamp<instant(x['start']) for x in same)
    if confirmed:check(prospective,'Prospective commitment blocked. Check start, earlier records and price timestamps.')
+   check(r.get('operational')=='16.2-CDF-1' and r['modelLock']==digest((H/'model_lock.json').read_text()),'Outdated preview. Recalculate before committing.')
    rec=dict(r,quotes=data,committed=stamp.isoformat(),prospective=prospective,parent=link,reason=reason)
    body=dumps(rec);db.execute('insert into forecasts(id,body,hash) values(?,?,?)',(r['id'],body,digest(h+body)))
    return rec
@@ -97,15 +99,20 @@ class Book:
    x.update(id=uuid.uuid4().hex,recorded=now().isoformat());body=dumps(x)
    db.execute('insert into results(id,body,hash) values(?,?,?)',(x['id'],body,digest(h+body)))
 lock=threading.Lock();cache={}
+import selection
+from identity16 import selected,allowed
 def forecast(a):
+ if not all(k in allowed for k in (a.get('p1'),a.get('p2'))):
+  raise ValueError('Select two verified canonical players. Refresh the calculator.')
+
  with lock:
   check(a['fixture'].strip() and len(a['fixture'])<=128,'Enter a fixture ID')
-  check(a.get('scheduleConfirmed') is True,'Check the scheduled format and both identities')
+  check(a.get('scheduleConfirmed') is True or a.get('previewOnly') is True,'Check the scheduled format and both identities')
   p=subprocess.run([sys.executable,'-B','worker.py'],cwd=H,input=dumps(a),text=True,capture_output=True,timeout=180,env={'PATH':'/usr/bin:/bin','OPENBLAS_NUM_THREADS':'1','VECLIB_MAXIMUM_THREADS':'1'})
   if p.returncode:print(p.stderr[-900:]);raise ValueError('Forecast integrity check failed. Check inputs and local version.')
   r=json.loads(p.stdout);check('error' not in r,r.get('error'))
   r['config']=json.loads((H/'config.json').read_text())
-  r['integration_hashes']={k:hashlib.sha256((H/k).read_bytes()).hexdigest() for k in ['service.py','worker.py','config.json','index.html']}
+  r['integration_hashes']={k:hashlib.sha256((H/k).read_bytes()).hexdigest() for k in ['service.py','worker.py','config.json','index.html','identity16.py','selection.py']}
   r['modelLock']=digest((H/'model_lock.json').read_text())
   if len(cache)>=30:cache.pop(next(iter(cache)))
   cache[r['id']]=r;return r
@@ -127,7 +134,7 @@ class Handler(BaseHTTPRequestHandler):
     if self.path=='/meta':return self.reply(meta)
     if self.path=='/export':return self.reply(book.export())
     if self.path=='/history':
-     d=book.export();return self.reply([{k:r.get(k) for k in ('id','fixture','created','prospective','start','parent')} for r in (d['legacy']+d['forecasts'])[::-1]])
+     d=book.export();return self.reply([{k:r.get(k) for k in ('id','fixture','created','prospective','start','parent','overrides')} for r in (d['legacy']+d['forecasts'])[::-1]])
    else:
     size=int(self.headers.get('Content-Length',0));check(0<size<1000000 and self.headers.get_content_type()=='application/json','Invalid request')
     a=json.loads(self.rfile.read(size))
@@ -143,7 +150,7 @@ class Handler(BaseHTTPRequestHandler):
  def do_POST(self):self.handleit(True)
 if __name__=='__main__':
  root=H/'data'/(H/'data/current').read_text().strip()
- meta=dict(players=json.loads((root/'players.json').read_text()),config=json.loads((H/'config.json').read_text()),snapshots=[json.loads((root/k/'manifest.json').read_text()) for k in ['original','expanded']])
+ meta=dict(versions=selection.options(),players=selected(root),config=json.loads((H/'config.json').read_text()),snapshots=[json.loads((root/k/'manifest.json').read_text()) for k in ['original','expanded']])
  book=Book(H/('test.sqlite' if '--test' in sys.argv else 'ledger.sqlite'));book.export()
  server=ThreadingHTTPServer(('127.0.0.1',8152 if '--test' in sys.argv else 0),Handler)
  url='http://127.0.0.1:'+str(server.server_port)+'/';print(url,flush=True)

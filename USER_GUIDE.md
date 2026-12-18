@@ -8,7 +8,13 @@ Try James Wade and Niko Springer under Profiles, then choose chapter four of How
 
 ## Local calculator
 
-Select exact IDs rather than relying on name matches. Confirm competition, scheduled rules, round in the fixture reference, UTC start, exclusive history cutoff and starter. Unverified routes stay blank. Enter dated source evidence for supported entrants. Keep the starter unknown for M3. Use 65,536 draws and a recorded seed for a reproducible run. World Championship support for M3 requires extended BO5. Select M1 alone on other supported World rules. Never force a disabled model.
+Choose two verified players, tournament, match date and scheduled format. Preview forecasts. The date defaults to today in UTC. Use the verified register spelling. Read the per-model assignment and coverage cards before saving.
+
+Advanced settings starts closed. Automatic uses reviewed event evidence and the frozen selector. Unknown routes retain individual estimates. World Championship 2026/27 entrant evidence applies only within that edition. Other dated entries and first-day profiles do not carry forward automatically. Prior card evidence can block substitution. A missing player or route is not evidence of qualifier status.
+
+Select None to suppress a route or individual to decline a representative. Manual routes need dated evidence and confirmation. An explicit representative must pass the same eligibility checks. Only M3 and C2 can apply a representative. Reset restores automatic choices and default model settings without clearing the fixture. Changing tournament or date clears manual player evidence. Defaults use the active snapshot, history strictly before the earlier of today and match date, unknown starter, 65,536 draws and a generated seed. Model comparisons default to M3, A2, D+X2 and M1 outside the World Championship. World Championship supports M3 alongside M1 only for extended best of five.
+
+For prospective recording, enter the verified UTC time and confirm the schedule under Advanced before calculating. Date-only previews use a midnight placeholder and cannot be committed prospectively. Set a distinct fixture reference for repeat pairings on one date. A preview never writes to the ledger. Manual selections are preserved in the record and export.
 
 C3 is the internal key for M3. Preview before committing. The first M3 draw is recorded during the native run and can be stepped through. Check warnings, profiles, and assignment. Import quotes manually or via CSV or JSON with source, captured, market, line, selection, rule and odds. Match both sides by source, time and line. Normalised probabilities require all outcomes. Differences do not demonstrate profitability.
 
@@ -28,3 +34,7 @@ For a legitimately completed result copy configs/result.example, specify the com
     .venv/bin/python -B scripts/ops.py settle private/results.jsonl exports/scores.jsonl
 
 This appends to the private results chain. Use parent result ID and reason for corrections. Output contains the two player score records followed by combined and winner scores where supported. These are operational summaries, with the original evaluation helper's count smoothing. They do not replace the approved prospective evaluation protocol. If interrupted check already written rows before restarting. Never submit ambiguous or abandoned matches.
+
+### Verified player selection · 16.1
+
+Only reviewed individual IDs appear. Names without sufficient corroboration stay out of the selector even if an archive contains matches. Do not substitute a similar spelling when a player is unavailable. Ask the custodian to review the original event, country and source register. Regenerate uncommitted previews after updating. Historical records retain their original IDs.

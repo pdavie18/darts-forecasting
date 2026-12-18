@@ -28,7 +28,7 @@ observe(P/'Stage6')
 subprocess.run(['clang','-O3','-dynamiclib','observe.c','-o','observe.dylib'],cwd=P/'Stage6',check=True)
 a['frozen/Phase12/Stage6/sim.dylib']=sha(P/'Stage6/sim.dylib')
 f.write_text(json.dumps(a,indent=2))
-files=[work/p.relative_to(base/'src') for p in (base/'src').rglob('*') if p.is_file()]+[P/'Stage6/observe.dylib',P/'Stage6/sim.dylib',work/'Phase13M/Stage6/routes.csv',work/'Phase13I/sides.parquet']
+files=[work/p.relative_to(base/'src') for p in (base/'src').rglob('*') if p.is_file()]+[work/'Phase13M/Stage3/windows.csv',work/'Phase16/Automatic/routes.json',work/'Phase16/IdentityAudit/identity.json',P/'Stage6/observe.dylib',P/'Stage6/sim.dylib',work/'Phase13M/Stage6/routes.csv',work/'Phase13I/sides.parquet']
 (O/'model_lock.json').write_text(json.dumps({str(p.relative_to(work)):sha(p) for p in sorted(files)},indent=2))
 sig=read(O/'data/0e018e6c23887dda/manifest.json')['wc']
 I=work/'Phase15/Stage3'

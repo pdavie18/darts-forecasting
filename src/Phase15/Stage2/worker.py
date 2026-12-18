@@ -5,7 +5,7 @@ S=H.parent/'Stage1'
 sys.path[:0]=[str(A),str(S)]
 import calculator as c,adapters as ad
 import interface as research
-import m3,guard
+import m3,guard,identity16,selection
 for engine in {ad.struct,m3.e}:guard.install(engine)
 os.chdir(H)
 
@@ -21,8 +21,11 @@ class Operational(ad.Archive):
   tempfile.TemporaryDirectory=local
   try:super().__init__(folder)
   finally:tempfile.TemporaryDirectory=orig
-def load():
- root=H/'data'/(H/'data/current').read_text().strip()
+  identity16.consolidate(self,folder,ad.normal)
+def load(version=None):
+ version=version or selection.versions()[0]
+ ad.check(version in selection.versions(),'Unknown historical snapshot')
+ root=H/'data'/version
  manifest=ad.read(root/'manifest.json')
  checklock=ad.read(H/'model_lock.json')
  for path,value in checklock.items():ad.check(sha(R/path)==value,'Model version changed. Stop for review.')
@@ -31,6 +34,7 @@ def load():
   for k,v in files.items():ad.check(sha(base/k)==v,'History integrity failed '+k)
  ar=[Operational(root/k) for k in ['original','expanded']]
  ar[0].registry=ar[1].registry
+ ar[0].names=ar[1].names
  return manifest,ar
 def package(w,st,key):
  w=w.astype(int);a=w[:,2:4];n=len(a)
@@ -49,6 +53,12 @@ def run(a,manifest,archives):
  date=start.date();cut=dt.date.fromisoformat(a['cutoff'])
  check(dt.date(2025,1,1)<=cut<=min(date,now.date()),'Use an exclusive cutoff from 2025 through the earlier of today or match day.')
  ids=(a['p1'],a['p2']);check(len(set(ids))==2 and all(p in archives[1].registry and archives[1].resolve(p)==p for p in ids),'Select two verified individual IDs.')
+ a=dict(a)
+ manual=a.get('routes') or [{},{}]
+ check(len(manual)==2,'Two profile settings required')
+ a['routeRequests']=manual
+ a['routes']=[selection.resolve(pid,a['competition'],date,cut,r) for pid,r in zip(ids,manual)]
+ changes=selection.overrides(a)
  comp=a['competition'];mods=a['models'];new=[k for k in mods if k in ['C1','C2','C3']];old=[k for k in mods if k not in new]
  check(len(set(mods))==len(mods) and mods,'Choose models')
  bo,st,cap=ad.rules(comp,a['mode'],a['bo'],a['per'],a['decider'],old or ['M1'],2025)
@@ -63,7 +73,8 @@ def run(a,manifest,archives):
  rec=c.calculate(archives[0],inputs,rep)
  if not old:rec['models']={}
  warnings=rec['warnings']
- if start<=now:warnings.append('Retrospective preview only. This is a released operational snapshot.')
+ if a.get('dateOnly'):warnings.append('Match date only. Add a verified UTC start for prospective commitment.')
+ elif start<=now:warnings.append('Retrospective preview only. This is a released operational snapshot.')
  if cut<dt.date(2026,12,17):warnings.append('Release on 16 December postdates the information boundary. Ineligible for prospective evaluation.')
  pair=[];data=[];profiles=[];cached_routes=pd.read_csv(R/'Phase13M/Stage6/routes.csv')
  if st or bo>=19:warnings.append('Limited validation in set play and long formats. Confirm stopping rules.')
@@ -91,18 +102,9 @@ def run(a,manifest,archives):
   yrs=ss[ss.date<str(cut)].groupby(ss.date.str[:4]).core.sum()
   prev=[yrs.get(str(date.year-y),0) for y in [1,2]]
   protected=protected or (min(prev)>0 and sum(prev)>=500)
-  verified=bool(source and route.get('confirm') and kind in ['Q School','International','Development','Challenge','Series'])
-  opening=verified and route.get('opening',False)
-  if kind in ['Q School','Development','Challenge']:
-   opening=opening and comp=='Players Championship'
-  if kind=='Series' and comp!='World Championship':opening=False
-  if kind=='International' and comp not in ['World Championship','World Series','European Tour']:verified=False
-  if kind in ['Q School','Challenge','Development'] and opening:
-   past=ss[(ss.date<str(cut))&(ss.date>=str(date.year)+'-01-01')]
-   pc=archives[1].h
-   if ((pc.player==who)&(pc.competition=='Players Championship')&(pc.date>=pd.Timestamp(date.year,1,1))&(pc.day<cut.toordinal())).any():opening=False
-  method,note=research.select(kind if verified else '',protected,opening,opening,verified and kind=='International')
-  if method!='individual' and cut.year!=date.year:method='individual';note='Donor vintage unavailable at cutoff'
+  pc=archives[1].h
+  prior_pc=((pc.player==who)&(pc.competition=='Players Championship')&(pc.date>=pd.Timestamp(date.year,1,1))&(pc.day<cut.toordinal())).any()
+  method,note,verified=selection.choose(research.select,route,protected,prior_pc,comp,date,cut)
   if not protected and (not verified or method=='individual'):warnings.append(profiles[0][j]['name']+' · fallback. Route or eligibility unverified.')
   pair.append(dict(player=who,id=j,ord=date.toordinal(),fixture=key,scheduled_legs=bo,scheduled_sets=st,protect=protected,date=str(date),D=profiles[0][j]['probability'],E1=profiles[1][j]['probability'],method=method))
   bundle=None
@@ -128,8 +130,10 @@ def run(a,manifest,archives):
   k=int(tag in ('C1','C3'));checklaw(o)
   o.update(history=archives[k].meta['version'],assignment=list(pair.method) if tag in ('C2','C3') else ['individual']*2)
   if new and tag=='M1':o['seed']=seed
- rec.update(request=a,operational='16.0-CDF-1',snapshot=manifest,history=profiles,start=a['start'],created=dt.datetime.now(dt.timezone.utc).isoformat(),seed=seed)
+ rec.update(request=a,operational='16.2-CDF-1',overrides=changes,qualification_revision=selection.revision,identity_revision=identity16.revision,snapshot=manifest,history=profiles,start=a['start'],created=dt.datetime.now(dt.timezone.utc).isoformat(),seed=seed)
  return json.loads(c.dumps(rec))
 if __name__=='__main__':
- try:print(c.dumps(run(json.load(sys.stdin),*load())))
+ try:
+  req=json.load(sys.stdin)
+  print(c.dumps(run(req,*load(req.get('snapshotChoice')))))
  except ValueError as ex:print(c.dumps(dict(error=str(ex))))

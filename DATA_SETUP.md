@@ -19,3 +19,11 @@ Inspect the printed candidate and compare its counts with the reviewed export. A
     .venv/bin/python -B runtime/Phase15/Stage3/snapshot.py VERSION
 
 Restart the launcher. Retain every version and its inputs. Switch back with the same command and previous version. Do not stage a different competition through this tournament-specific parser. New broad archives require a separately authorised canonical release and revised manifest. Preserve the model lock. No fitting is part of this process.
+
+## Identity release 16.1
+
+The private manifest also requires Phase16/IdentityAudit/identity.json from the authorised custodian. This file contains the reviewed operational allowlist and Phase 13C alias links. Keep it outside Git. Setup verifies its digest and pins it to the runtime. Unreviewed new identities stay unavailable until a reviewed release. No scoring evidence or name similarity can automatically verify a new link.
+
+## Automatic profiles · 16.2
+
+The authorised private root must also contain Phase16/Automatic/routes.json and Phase13M/Stage3/windows.csv. The first holds reviewed dated qualification links. The second is an existing dependency of the J1 donor library. Setup verifies both checksums. Keep both files outside the repository. Use a separate installation directory for updates and preserve prior ledgers.
