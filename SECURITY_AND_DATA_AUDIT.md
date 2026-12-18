@@ -1,0 +1,9 @@
+# Publication review
+
+A new repository isolates selected source and aggregate outputs from all prior history. No original Git history, remote configuration, personal author email, environment, original ledger, provider session, quote file, raw sporting database, donor file or simulation archive is required in Git. The private manifest contains relative names and hashes. The small tracked NPZ files are fitted coefficient arrays. Source imports include historical research functions for dependency compatibility. Do not execute training entry points.
+
+The demo contains professional names, schedule descriptions, summary statistics, derived forecasts and simulated examples. No underlying real visit rows, canonical player identifiers, ledger entries or unsettled results are served. World Championship coverage uses the published-in-project aggregate status. Confirm redistribution rights to these derived summaries, names, fixture descriptions and model artifacts with the custodian before any external sharing. An authenticated host alone does not grant those rights.
+
+Run python3 tests/security.py before each release. It checks tracked and nonignored working files, compressed parameter members and reachable Git versions for selected credential patterns, absolute user paths and sensitive file types. Review diffs and authors separately. This is a targeted scan, not proof that future files contain no secrets.
+
+The installed service binds loopback with Host and Origin checks. The new local append-only ledger is separate from the source commitments. Database triggers and chained hashes detect ordinary edits but cannot defeat a privileged local rewrite. Protect the disk, preserve read-only exports and use only trusted source releases. Keep private/ and runtime/ out of any web root. Serve demo/ only. No external publication occurred.

@@ -1,0 +1,18 @@
+{
+  "files": {
+    "params/D2024.json": "67457dcef67d2dc2e8d9268fc8c4acdccf00abc00c534ccfc96078047d1be00a",
+    "params/D2022.json": "32e852908dcae5680e7dab483f92d8a8e8f8c70132629a112250a290157f5f37",
+    "params/annual_predictions.parquet": "1808b70b38872fee4b4e86d894cda2d303ad592216080efdf8ff593f433f6f1e",
+    "params/D2023.json": "2644db6d89a6284e905c59343d052960587502194d6b9ab517d726cd5105687e",
+    "params/M2023.npz": "855e8f60c644ce745f494fa3b9b9df9d4d7ec1d2e04a724b45532df56c552bd0",
+    "params/X2024.json": "dadfdd41670df61274ffa5de0f3970cf613ba203cfa6d1af89ba4316b28e563b",
+    "params/D2021.json": "30efa17fa34f4dd9508aefba96379a864d23b74b5528b773ea0d836b601fc8b5",
+    "params/M2024.npz": "8fbe554af5b35df70988d039a9d7e92e36fd10f0bbb661b16f8be732d0ee97c6",
+    "params/A2023.json": "8658fe0edd3dc3c99a2470cc80a7870818b857de374f4ea6a85d91783a691abc",
+    "params/X2022.json": "ed368e0cc48e74548f9801e2271982daeb0803324d53cbd429936a6af46beef6",
+    "params/A2024.json": "3bc0d64202b6d3b920269481c146741e72bf8bb1d55af45b26a537811cef6bb6",
+    "params/X2023.json": "132005d3ea22738db72be98a12250a300fa5c3688ab84e0f45cb3670b3295480",
+    "params/cache/daily.parquet": "038c1e13b8b5552aff50d5ac199104e7e702c900e5dc25f69409633374e69d0a",
+    "params/models/specifications.json": "0abc7a643589f9d0bf5616dfce9afd44002c0100802cd7c62fe82d09cd8e413c"
+  }
+}

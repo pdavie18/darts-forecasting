@@ -1,0 +1,1 @@
+{"version":"M3.1","backend":"12.6 M1 final","propensity":"12.1 D","history":["original","E1"],"representatives":["J0","J1","R2","R3","R4","Development","Challenge","Women"],"R4":300,"batch":1024,"batches":32,"seed":"1262026|M1|fixture|batch","fallback":"individual with warning","routes":"assignment.csv","operational":false}

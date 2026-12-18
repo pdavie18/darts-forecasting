@@ -1,0 +1,130 @@
+{
+  "version": "15.2.0",
+  "defaults": [
+    "D+X2",
+    "A2",
+    "M1"
+  ],
+  "challengers": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "reference": "Phase13I/finalV",
+  "margin": 0.005,
+  "model": "M3.1",
+  "research": {
+    "version": "M3.1",
+    "backend": "12.6 M1 final",
+    "propensity": "12.1 D",
+    "history": [
+      "original",
+      "E1"
+    ],
+    "representatives": [
+      "J0",
+      "J1",
+      "R2",
+      "R3",
+      "R4",
+      "Development",
+      "Challenge",
+      "Women"
+    ],
+    "R4": 300,
+    "batch": 1024,
+    "batches": 32,
+    "seed": "1262026|M1|fixture|batch",
+    "fallback": "individual with warning",
+    "routes": "assignment.csv",
+    "operational": false
+  },
+  "LEGS": {
+    "Players Championship": [
+      11,
+      13,
+      15
+    ],
+    "European Tour": [
+      11,
+      13,
+      15
+    ],
+    "European Championship": [
+      11,
+      19,
+      21
+    ],
+    "Grand Slam": [
+      9,
+      19,
+      31
+    ],
+    "UK Open": [
+      11,
+      19,
+      21
+    ],
+    "Players Championship Finals": [
+      11,
+      19,
+      21
+    ],
+    "Premier League": [
+      11,
+      15,
+      19,
+      21
+    ],
+    "World Series": [
+      11,
+      13,
+      15,
+      19,
+      21
+    ],
+    "Champions League": [
+      19,
+      21
+    ],
+    "Masters": [
+      11,
+      19,
+      21
+    ],
+    "Nordic Baltic Pro Tour": [
+      11
+    ],
+    "Asia Tour": [
+      9
+    ],
+    "Asian Championship": [
+      9,
+      11
+    ],
+    "North American Championship": [
+      11
+    ]
+  },
+  "SETS": {
+    "Masters": [
+      5,
+      7,
+      9,
+      11
+    ],
+    "World Championship": [
+      5,
+      7,
+      9,
+      11,
+      13
+    ]
+  },
+  "BLOCK": [
+    "World Grand Prix",
+    "World Matchplay",
+    "World Cup",
+    "Women\u2019s World Matchplay"
+  ]
+}
