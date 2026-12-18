@@ -47,6 +47,34 @@ def checklaw(m):
   assert np.allclose(np.bincount(i,weights=j[:,2]),p['pmf'])
  for k in ['winner','most','leg_pmf','set_pmf']:c.pmf(m[k])
  c.pmf([r[2] for r in m['correct']])
+def describe(cdf):
+ # Inspect the existing transition CDF for non-opening legs.
+ score=np.diff(cdf[501],prepend=0).clip(0)
+ r=np.arange(2,171)
+ checkout=(cdf[r,r]-cdf[r,r-1]).clip(0,1)
+ assert abs(score.sum()-1)<1e-10 and np.isfinite(checkout).all()
+ return dict(score=score,checkout=checkout)
+
+def integrity(m,target,sets,per,cap):
+ for y in m['players']+([m['combined']] if 'joint' in m else []):
+  p=np.asarray(y['pmf'])
+  assert np.isfinite(p).all() and min(p)>=0 and abs(p.sum()-1)<1e-10
+  assert abs(np.arange(len(p))@p-y['mean'])<1e-9
+  assert np.allclose(p.cumsum()[:-1]+p[:0:-1].cumsum()[::-1],1,rtol=0,atol=1e-10)
+ if 'joint' not in m:return
+ assert abs(sum(x['mean'] for x in m['players'])-m['combined']['mean'])<1e-9
+ wins=[0.,0.];duration=np.zeros(len(m['set_pmf' if sets else 'leg_pmf']))
+ for a,b,p in m['correct']:
+  assert max(a,b)==target and 0<=min(a,b)<target and p>=0
+  wins[int(b>a)]+=p;duration[int(a+b)]+=p
+ assert abs(sum(wins)-1)<1e-10 and np.allclose(wins,m['winner'])
+ assert np.allclose(duration,m['set_pmf' if sets else 'leg_pmf'])
+ if sets:
+  legs=np.flatnonzero(m['leg_pmf'])
+  assert legs.min()>=target*per and legs.max()<=(target*2-1)*(per*2-1)+2*max(0,cap-per)
+ for field in ['leg']+(['set'] if sets else []):
+  assert abs(c.avg(np.array(m[field+'_pmf']))-m[field+'s'])<1e-9
+
 def run(a,manifest,archives):
  check=ad.check;now=dt.datetime.now(dt.timezone.utc)
  start=dt.datetime.fromisoformat(a['start']);check(start.utcoffset()==dt.timedelta(0),'Enter UTC time')
@@ -78,10 +106,15 @@ def run(a,manifest,archives):
  if cut<dt.date(2026,12,17):warnings.append('Release on 16 December postdates the information boundary. Ineligible for prospective evaluation.')
  pair=[];data=[];profiles=[];cached_routes=pd.read_csv(R/'Phase13M/Stage6/routes.csv')
  if st or bo>=19:warnings.append('Limited validation in set play and long formats. Confirm stopping rules.')
- if new:warnings.append('Research challengers. Predictive superiority has not been established.')
+ if new:warnings.append('M3 is the operational structural model. Superiority over M1 has not been established.')
  for k,ar in enumerate(archives):
-  pp,_,sn,last=ar.profile(ids,date,cut,comp,bo,st,True)
+  pp,features,sn,last=ar.profile(ids,date,cut,comp,bo,st,True)
   profiles.append(pp)
+  fixed=ad.kernel(ar.params[2025][3],features,sn,bo)[0] if k==0 else None
+  if k:
+   rates=np.array([x['probability'] for x in pp])
+   fixed=m3.e.kernel(m3.P,[sn,None],rates,rates,bo,val=False)[0]
+  for j,p in enumerate(pp):p['transition']=describe(fixed[0,j])
   if (date-last).days>1:warnings.append(['Original','Expanded'][k]+' history ends '+str(last)+'. Check missing matches.')
   raw=np.zeros((2,4,181));i,r,y=ar.v.T
   rr=np.flatnonzero(m3.t.finish);pop=sn['C'][-1,rr].sum(1)
@@ -105,18 +138,20 @@ def run(a,manifest,archives):
   pc=archives[1].h
   prior_pc=((pc.player==who)&(pc.competition=='Players Championship')&(pc.date>=pd.Timestamp(date.year,1,1))&(pc.day<cut.toordinal())).any()
   method,note,verified=selection.choose(research.select,route,protected,prior_pc,comp,date,cut)
-  if not protected and (not verified or method=='individual'):warnings.append(profiles[0][j]['name']+' · fallback. Route or eligibility unverified.')
+  if not protected and method=='individual':warnings.append(profiles[0][j]['name']+' · '+note)
   pair.append(dict(player=who,id=j,ord=date.toordinal(),fixture=key,scheduled_legs=bo,scheduled_sets=st,protect=protected,date=str(date),D=profiles[0][j]['probability'],E1=profiles[1][j]['probability'],method=method))
   bundle=None
   if method!='individual':
    bundle=m3.library(method,date.year,who)
    assert str(bundle['last'])<str(cut)
-   warnings.append(profiles[0][j]['name']+' · '+method+' challenger only. '+str(len(bundle['D'])-1)+' donors. Limited or provisional evidence.')
+   warnings.append(profiles[0][j]['name']+' · '+method+' representative profile. '+str(len(bundle['D'])-1)+' donors. Limited or provisional evidence.')
   for k,pp in enumerate(profiles):
    p=pp[j];n=p['historical_visits']
    p['archived_routes']=cached_routes[(cached_routes.person==who)&(cached_routes.entry<str(cut))].fillna('').to_dict('records')
    p.update(verified=verified,protected=protected,method=method,note=note,donors=0,personal=None,assigned=p['probability'])
    if bundle:
+    law=m3.make(m3.blend(bundle,data[k]['raw'][j],data[k]['C'][j]))[0,0] if method=='R4' else m3.make(bundle)[1:,0].mean(axis=0)
+    p['representativeTransition']=describe(law)
     p.update(donors=len(bundle['D'])-1,donor_end=str(bundle['last']),personal=n/(n+300) if method=='R4' else 0,assigned=m3.blend(bundle,data[k]['raw'][j],data[k]['C'][j])['D'][0] if method=='R4' else bundle['D'][1:].mean())
  pair=pd.DataFrame(pair)
  for tag in new:
@@ -128,9 +163,10 @@ def run(a,manifest,archives):
   if tag=='C2' and all(pair.method=='individual') and 'M1' in old:assert rec['models']['M1']['joint']==rec['models'][tag]['joint']
  for tag,o in rec['models'].items():
   k=int(tag in ('C1','C3'));checklaw(o)
+  integrity(o,a['bo']//2+1,st,a['per'],cap)
   o.update(history=archives[k].meta['version'],assignment=list(pair.method) if tag in ('C2','C3') else ['individual']*2)
   if new and tag=='M1':o['seed']=seed
- rec.update(request=a,operational='16.2-CDF-1',overrides=changes,qualification_revision=selection.revision,identity_revision=identity16.revision,snapshot=manifest,history=profiles,start=a['start'],created=dt.datetime.now(dt.timezone.utc).isoformat(),seed=seed)
+ rec.update(request=a,operational='16.3-CDF-1',overrides=changes,qualification_revision=selection.revision,identity_revision=identity16.revision,snapshot=manifest,history=profiles,start=a['start'],created=dt.datetime.now(dt.timezone.utc).isoformat(),seed=seed)
  return json.loads(c.dumps(rec))
 if __name__=='__main__':
  try:

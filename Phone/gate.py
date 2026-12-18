@@ -48,7 +48,7 @@ class Gate(BaseHTTPRequestHandler):
   try:
    c.request('POST' if post else 'GET',self.path,self.rfile.read(int(raw)) if post else None,{'Content-Type':'application/json'})
    r=c.getresponse();body=r.read()
-   if self.path=='/':body=body.replace(b'16.2.1 ',b'Phone ledger only - 16.2.1 ')
+   if self.path=='/':body=body.replace(b'16.3 ',b'Phone ledger only - 16.3 ')
    self.send(r.status,body,'text/html' if self.path in ('/','/guide') else 'application/json')
   finally:c.close()
  def do_GET(self):self.route(False)

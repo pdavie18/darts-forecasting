@@ -85,7 +85,7 @@ class Book:
    check(not confirmed or not any(u['fixture']==r['fixture'] for u in self.read(db,'results')[0]),'Result already recorded')
    prospective=confirmed is True and instant(r['created'])<=stamp<start and all(x['pre_start'] for x in data) and all(x['prospective'] and stamp<instant(x['start']) for x in same)
    if confirmed:check(prospective,'Prospective commitment blocked. Check start, earlier records and price timestamps.')
-   check(r.get('operational')=='16.2-CDF-1' and r['modelLock']==digest((H/'model_lock.json').read_text()),'Outdated preview. Recalculate before committing.')
+   check(r.get('operational')=='16.3-CDF-1' and r['modelLock']==digest((H/'model_lock.json').read_text()),'Outdated preview. Recalculate before committing.')
    rec=dict(r,quotes=data,committed=stamp.isoformat(),prospective=prospective,parent=link,reason=reason)
    body=dumps(rec);db.execute('insert into forecasts(id,body,hash) values(?,?,?)',(r['id'],body,digest(h+body)))
    return rec
@@ -120,7 +120,7 @@ def forecast(a):
 PAGE=(H/'index.html').read_bytes()
 def metadata():
  root=H/'data'/(H/'data/current').read_text().strip()
- return dict(uiVersion='16.2.1',versions=selection.options(),players=selected(root),
+ return dict(uiVersion='16.3',versions=selection.options(),players=selected(root),
              config=json.loads((H/'config.json').read_text()),
              snapshots=[json.loads((root/k/'manifest.json').read_text()) for k in ['original','expanded']])
 class Handler(BaseHTTPRequestHandler):

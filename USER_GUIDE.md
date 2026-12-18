@@ -48,3 +48,13 @@ For optional phone access on a private installation with cloudflared installed, 
     .venv/bin/python -B Phone/share.py --12h
 
 Confirm sharing only when ready. Cloudflare relays traffic. Use the fresh HTTPS address and single-use code displayed on your Mac. Keep them private. Stop sharing with Control-C. This uses a separate phone ledger. Keep any existing phone ledger in its original location and continue to use its original launcher. Never add private data to Git.
+
+## Reading 16.3 results
+
+Start typing either player's surname, then choose the full name. The other player's exact identity is excluded. Choose the tournament, confirm the date and select the scheduled format, including the deciding-set rule. Use Preview forecasts. The elapsed time is a running indicator, not an estimate of remaining time. Use a fresh address after updates.
+
+The winner bar uses player order. M3 leads when supported, with M1 as benchmark. For each count panel choose a half-integer line to see both sides and fair odds. For example, over 3.5 means at least four. Open the full distribution to see the entire numerical support. Tables scroll within the panel. Decimal odds use unrounded event probabilities. No listed prices are executable quotes.
+
+Combined totals use joint structural draws. Winning margin is the average absolute final score difference in legs or sets. A whitewash in set play means zero sets won by the losing player. Correct scores appear in A–B order. Open Player profiles to inspect historical coverage, prior shares and score-specific probabilities. The scoring example is conditional on 501 in a non-opening leg. Checkout probability varies by remaining score. The indicated 180 propensity is the historical input before visit context. An absent route does not identify a qualifier. Inspect the assignment for each model, especially after manual changes.
+
+In advanced mode, explicitly choosing only individual models disables the winner, combined and match-score outputs. Unsupported models are not extrapolated. Automatic seeds vary between previews. Use an explicit seed with the same inputs, snapshot and model versions for repeatability.

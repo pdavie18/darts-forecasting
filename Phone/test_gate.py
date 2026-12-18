@@ -21,7 +21,7 @@ cookie,_=call('/enter',303,code)
 call('/enter',403,code)
 assert b'Preview forecasts' in call('/',200,cookie=cookie)[1]
 m=json.loads(call('/meta',200,cookie=cookie)[1])
-assert m['uiVersion']=='16.2.1' and m['versions'] and m['players']
+assert m['uiVersion']=='16.3' and m['versions'] and m['players']
 assert all(p['verified'] for p in m['players'])
 for name in ['Luke Littler','Luke Humphries']:
  assert sum(p['name']==name for p in m['players'])==1

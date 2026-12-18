@@ -2,17 +2,31 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#192e42;font:14px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}header{background:#102a3e;color:white}header>div,main{max-width:1250px;margin:auto;padding:18px 4%}header>div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header strong{font-size:18px}header b{color:#6ee0c6}a{color:#087562}header a{color:white;margin-left:18px;text-decoration:none}h1{font-size:31px;letter-spacing:-1px;margin:6px 0}h2{font-size:18px;margin:0 0 13px}section{border:1px solid #dae1e8;background:white;border-radius:14px;margin:16px 0;padding:21px;box-shadow:0 2px 4px #14324a05;overflow:auto}p{margin:5px 0 12px;color:#52667a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}label{display:block;font-weight:550;font-size:13px;color:#354b60}input,select,textarea,button{background:#fff;border:1px solid #c7d2dd;border-radius:7px;font:inherit;padding:9px;width:100%;color:#132c40;margin-top:4px;min-width:0}input[type=checkbox]{width:auto;accent-color:#007660;vertical-align:middle;margin:0 4px 0 0}button{color:white;background:#007660;border:0;font-weight:650;cursor:pointer;width:auto;padding:11px 19px}button:hover{background:#005346}button:disabled{opacity:.5}summary{cursor:pointer;color:#036d60;font-weight:600}details{margin-top:11px}small,.muted{color:#577082}small{display:block;margin-top:4px}hr{border:0;border-top:1px solid #e3e9ee;margin:19px 0}.tag,#mods label{display:inline-block;background:#e8f5f0;color:#086758;padding:6px 10px;border-radius:7px;font-size:13px;font-weight:600}#mods label{margin:3px 6px 3px 0;background:#f2f4f8;color:#344c63}#mods label:has(:checked){background:#d9f5eb;color:#005f54}table{border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;width:100%;margin:10px 0 17px}td,th{padding:9px 11px;border-bottom:1px solid #e6ebef;text-align:right}th{color:#53697b;background:#f4f7fa;font-size:12px}td:first-child,th:first-child{text-align:left}tr:hover{background:#f2faf6}.warn{color:#86510a;background:#fff3dd;border-radius:8px;padding:12px;margin:10px 0;overflow-wrap:anywhere}#status{font-weight:600;color:#885216}svg{width:100%;max-height:260px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}#history{overflow:auto}#history td{font-size:12px}button.alt{background:#274c69}.scroll{overflow:auto}section[hidden]{display:none}#commitMsg{font-weight:bold}#error{position:fixed;bottom:15px;left:5%;background:#8d301e;color:white;max-width:90%;padding:13px;border-radius:7px;z-index:4}#error:empty{display:none}@media(max-width:660px){.two{grid-template-columns:1fr}section{padding:14px}header a{margin:0 10px 0 0}}
 header{background:#103b3a}body{background:#f5f6f3;font-size:16px}h1,h2{font-family:Georgia,serif;font-weight:400}button{background:#135e54}section{max-width:100%;overflow:auto}input,select{max-width:100%;font-size:16px}header nav{display:flex;flex-wrap:wrap}pre{overflow:auto}</style>
-<header><div><strong><b>◎</b> &nbsp;Darts Research</strong><nav><a href="/guide" target="_blank">Saved examples & methodology</a><a href="#desk">Forecast</a><a href="#ledger">Ledger</a><a href="/export">Export records ↓</a></nav></div></header>
-<main id="desk"><style>.two>*{min-width:0}#advanced summary{cursor:pointer;padding:12px 0}#advanced .grid,#advanced .two,#mods,#summary{margin:14px 0}#summary article{padding:12px;border:1px solid #87959666;border-radius:10px;overflow-wrap:anywhere}#summary p{margin:6px 0}#form input,#form select{max-width:100%;min-width:0}</style>
-<div class=row><h1>Match forecast</h1><span class=tag>16.2.1 · Verified players</span></div>
+<header><div><strong><b>◎</b> &nbsp;Oche &nbsp; / &nbsp; Darts Research</strong><nav><a href="/guide" target="_blank">Saved examples & methodology</a><a href="#desk">Forecast</a><a href="#ledger">Ledger</a><a href="/export">Export records ↓</a></nav></div></header>
+<main id="desk"><style>
+main{max-width:1140px}section,article,details,.grid>*,.row>*{min-width:0;overflow-wrap:anywhere}
+section{padding:clamp(15px,3vw,29px)}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,194px),1fr))}
+h1,h2,h3{color:#103b3a}h2{font-size:25px;margin-top:0}summary{color:#155f56;cursor:pointer;font-weight:600;padding:10px 0}
+.kicker,.tag{color:#156f61;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.track{background:#d99a58;border-radius:10px;height:13px;overflow:hidden;margin-top:10px}.track div{height:100%;background:#087460}
+#winner strong,.metrics strong{display:block;font:32px Georgia;color:#153a38}
+.metrics,.legend{display:flex;gap:12px;flex-wrap:wrap}.metrics>div{flex:1 0 110px;background:#f5f8f6;border-top:3px solid;padding:12px;border-radius:6px;font-size:13px}
+.legend{font-size:14px;margin-top:20px}svg{max-height:250px}svg text{font-size:15px;fill:#56666a}
+#profiles article{padding:14px;border:1px solid #d5dfdc;border-radius:9px}
+#output .scroll{max-width:100%;max-height:410px;overflow:auto}th{position:sticky;top:0;background:#eff5f1}#output td,#output th{white-space:nowrap}
+#output select{max-width:260px}.row{flex-wrap:wrap}#status{color:#126553}progress{accent-color:#166658;max-width:100%}
+#run{padding:13px 24px}.choices{max-height:200px;overflow:auto}.choices button{display:block;width:100%;background:#eaf3ef;color:#15534b;text-align:left;padding:9px;margin:2px 0}
+@media(max-width:600px){main{padding:11px}#winner strong{font-size:25px}#winner .row>div{max-width:48%}#winner .row{align-items:flex-end}h1{font-size:26px}#run{width:100%}#players{gap:10px}#output td,#output th{padding:7px;font-size:13px}summary{font-size:15px}header nav{font-size:13px}}
+</style><style>.two>*{min-width:0}#advanced summary{cursor:pointer;padding:12px 0}#advanced .grid,#advanced .two,#mods,#summary{margin:14px 0}#summary article{padding:12px;border:1px solid #87959666;border-radius:10px;overflow-wrap:anywhere}#summary p{margin:6px 0}#form input,#form select{max-width:100%;min-width:0}</style>
+<div class=row><h1>Match forecast</h1><span class=tag>16.3 · Verified players</span></div>
 <form id=form autocomplete=off><section><div id=boot role=status class=warn>Loading verified players… If this persists, reopen the calculator from the launcher.</div>
 <noscript>Enable JavaScript to load the calculator.</noscript>
 <fieldset id=inputs disabled style="border:0;margin:0;padding:0;min-width:0"><div class=two id=players>
-<label>Player A<input required list=register id=findA placeholder="Search verified players"></label>
-<label>Player B<input required list=register id=findB placeholder="Search verified players"></label>
-</div><datalist id=register></datalist>
+<div><label>Player A<input required autocomplete=off id=findA placeholder="Search verified players"></label><div class=choices id=choicesA></div></div>
+<div><label>Player B<input required autocomplete=off id=findB placeholder="Search verified players"></label><div class=choices id=choicesB></div></div>
+</div>
 <div class=grid style="margin:16px 0"><label>Tournament<select id=comp><option>Players Championship</option></select></label><label>Match date<input type=date required id=date></label><label>Match format<select id=format><option value="legs/11/none">Best of 11 legs</option></select></label></div>
-<small id=rules></small><p>Qualification and profiles default to Automatic. Only eligible players receive representative information.</p>
+<small id=rules></small><p>Automatic profiles use verified qualification evidence. Missing evidence keeps the individual profile.</p>
 <details id=advanced><summary>Advanced settings</summary>
 <button type=button class=alt id=reset>Reset to defaults</button><div class=two id=overrides></div>
 <h2>Models</h2><div id=mods></div><small id=hint></small>
@@ -24,15 +38,21 @@ header{background:#103b3a}body{background:#f5f6f3;font-size:16px}h1,h2{font-fami
 <label>Fixture reference<input id=fixture maxlength=128 placeholder=Automatic></label>
 <label>Scheduled start · UTC<input type=time id=time></label></div>
 <label><input id=confirmed type=checkbox> I verified both identities, start time and scheduled singles rules for prospective recording.</label></details></fieldset>
-<hr><div class=row><button id=run disabled>Preview forecasts →</button><span id=status></span></div></section></form>
+<hr><div class=row><button id=run disabled>Preview forecasts →</button><progress id=busy hidden aria-label="Simulation running"></progress><span role=status id=status></span></div></section></form>
 <div id=error onclick="this.textContent=''"></div>
 <div id=output hidden>
-<section id=overview><div class=row><h2 id=title></h2><button class=alt onclick="download()">Export preview ↓</button></div><div id=summary></div><div id=warnings class=warn></div><div id=means></div><p>Differences measure model disagreement. No joint law is assumed for marginal forecasts.</p><details><summary>Detailed historical profiles</summary><div id=profiles></div></details></section>
-<section><h2>Count distributions & fair odds</h2><div class=grid><label>Count<select id=target onchange="laws()"></select></label><label>Over / under line<select id=line onchange="laws()"></select></label><label><br><input type=checkbox id=overlay checked onchange="laws()"> Overlay distributions</label></div><div id=stats></div><div id=chart></div><details><summary>Exact count probabilities</summary><div id=mass></div></details><div id=struct></div><details><summary>Forecast inputs, route evidence and precision</summary><pre id=audit></pre></details></section>
-<section><h2>Optional market comparison</h2><p>Enter corresponding prices together with the same capture time. Model minus normalised market is a probability difference only.</p>
+<section id=overview><div class=row><h2 id=title></h2><button class=alt onclick="download()">Export preview ↓</button></div><p id=context></p><p id=manual></p><h3>Match winner</h3><div id=winner></div><details><summary>Coverage and limitations</summary><div id=warnings class=warn></div></details></section>
+<section><div class=kicker>Individual 180s · Player A</div><h2 id=name0></h2><div id=count0></div></section>
+<section><div class=kicker>Individual 180s · Player B</div><h2 id=name1></h2><div id=count1></div></section>
+<section><h2>Combined match 180s</h2><p>Both players in the same simulated matches. Individual forecasts alone cannot determine this distribution.</p><div id=count2></div><div id=most></div></section>
+<section><h2>Match structure and duration</h2><div id=duration></div></section>
+<section><h2>Player profiles</h2><div id=profiles></div>
+<details><summary>How to read these forecasts</summary><p>M3 is the primary structural forecast. M1 is the benchmark. A2 and D+X2 estimate individual counts where supported. Superiority of M3 over M1 has not been established. World Championship comparisons support M3 for best of five extended only.</p><p>Mean is the expected count, mode the most likely count and SD the standard deviation. Intervals show central predictive ranges. Scroll tables sideways on narrow screens. The export preserves full model precision. Simulation tails depend on draw count. A simulated zero does not establish impossibility.</p></details>
+<details><summary>Forecast inputs, route evidence and precision</summary><pre id=audit></pre></details></section>
+<section><details><summary>Optional market comparison</summary><p>Enter corresponding prices together with the same capture time. Model minus normalised market is a probability difference only.</p>
 <div class=grid><label>Source<input id=src></label><label>Captured · UTC<input type=datetime-local id=ts step=1></label><label>Market<select id=market onchange="marketOptions()"><option>A</option><option>B</option><option>combined</option><option>most</option></select></label><label>Settlement<select id=rule onchange="marketOptions(true)"></select></label></div>
 <div class=grid><label>Line<input id=ql type=number value=2.5 step=1 min=.5></label><label>Selection<select id=sel></select></label><label>Price<input id=price placeholder="1.90 or 9/10"></label></div><button onclick="add()">Add quote</button> <button class=alt onclick="prices([])">Clear quotes</button>
-<label>Import CSV or JSON<input id=file type=file accept=".csv,.json"></label><small>source,captured,market,line,selection,rule,odds · ISO capture time with offset</small><div id=prices></div></section>
+<label>Import CSV or JSON<input id=file type=file accept=".csv,.json"></label><small>source,captured,market,line,selection,rule,odds · ISO capture time with offset</small><div id=prices></div></details></section>
 <section><h2>Commit preview</h2><p id=commitInfo></p><label><input type=checkbox id=future> I confirm the scheduled time is accurate and the match has not started. Record as prospective.</label><small>Unchecked saves a retrospective record. Corrections retain the original.</small>
 <details><summary>Linked correction</summary><div class=grid><label>Previous record ID<input id=parent></label><label>Correction reason<input id=reason></label></div></details>
 <button id=save onclick="commit()">Commit record</button> <span id=commitMsg></span></section></div>
@@ -94,17 +114,33 @@ function reset(){
 }
 async function init(){
  meta=await api('meta')
- if(meta.uiVersion!=='16.2.1'||!meta.versions?.length||!Array.isArray(meta.players)||!meta.players.length||
+ if(meta.uiVersion!=='16.3'||!meta.versions?.length||!Array.isArray(meta.players)||!meta.players.length||
     !meta.players.every(p=>p.verified===true&&p.name&&p.player)||!meta.config?.LEGS?.['Players Championship']?.length||!meta.config.SETS||meta.snapshots?.length!==2)
   throw Error('This address is running an older or incomplete calculator. On the Mac reopen Launch.command or restart Phone Access. Use the newly opened address instead of this tab.')
  meta.players=meta.players.filter(p=>p.verified===true&&p.name&&!p.name.includes('/')&&!p.player.includes('#pair:')).sort((a,b)=>a.name.localeCompare(b.name))
- $('register').innerHTML=meta.players.map(p=>'<option value="'+esc(p.name)+'"></option>').join('')
  $('overrides').innerHTML=ids.map(j=>'<div><b>Player '+j+'</b><label>Qualification route<select id=path'+j+'></select></label><label>Representative profile<select id=profile'+j+'></select></label><div id=proof'+j+' hidden><label>Dated evidence<input id=source'+j+'></label><label><input type=checkbox id=confirm'+j+'> Verified identity and route, including no current or past Tour Card for international qualifiers</label><label><input type=checkbox id=open'+j+'> Verified first professional PC date or opening Series date</label></div></div>').join('')
  for(let j of ids){
   opt('path'+j,['Automatic','None','International','Q School','Challenge','Development','Series'])
   opt('profile'+j,['Automatic','individual','J1','R4','Development','Challenge','Women'])
   $('path'+j).onchange=()=>manual(j)
-  $('find'+j).oninput=()=>clearSide(j)
+  const input=$('find'+j),box=$('choices'+j)
+  const suggest=()=>{
+   const other=v('find'+(j==='A'?'B':'A')).trim().toLowerCase(),q=input.value.trim().toLowerCase()
+   box.replaceChildren()
+   if(q&&q===other){box.textContent='Choose two different players.';return}
+   const options=meta.players.filter(p=>p.name.toLowerCase()!==other&&p.name.toLowerCase().includes(q))
+   if(options.some(p=>p.name.toLowerCase()===q))return
+   if(!options.length)box.textContent='No verified player found.'
+   for(let p of options.slice(0,10)){
+    const b=document.createElement('button');b.type='button';b.textContent=p.name
+    b.onclick=()=>{input.value=p.name;input.dispatchEvent(new Event('input',{bubbles:true}));box.replaceChildren()}
+    box.append(b)
+   }
+  }
+  input.oninput=()=>{clearSide(j);suggest()};input.onfocus=suggest
+  input.parentElement.parentElement.onfocusout=e=>{if(!e.currentTarget.contains(e.relatedTarget))box.replaceChildren()}
+  box.onmousedown=e=>e.preventDefault()
+
  }
  $('version').innerHTML='<option value="">Active · '+esc(meta.versions[0].last)+'</option>'+meta.versions.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.last+' · '+r.id)+'</option>').join('')
  $('snap').textContent='Active snapshot · '+meta.snapshots.map(x=>x.matches.toLocaleString()+' fixtures through '+x.last).join(' / ')
@@ -138,15 +174,87 @@ function request(){
 }
 $('form').onsubmit=async e=>{
  e.preventDefault();if($('inputs').disabled)return;invalidate();$('run').disabled=true;$('status').textContent='Calculating forecasts…'
+ $('busy').hidden=false
+ let elapsed=0,timer=setInterval(()=>{$('status').textContent='Calculating forecast · '+(++elapsed)+' s'},1000)
  try{$('form').inert=true;rec=await api('forecast',request());render();$('status').textContent='Preview only · no ledger change'}
- catch(x){error(x);$('status').textContent='Review inputs'}
- finally{$('run').disabled=false;$('form').inert=false}
+ catch(x){invalidate();error(x);$('status').textContent='Review inputs'}
+ finally{clearInterval(timer);$('busy').hidden=true;$('run').disabled=false;$('form').inert=false}
 }
-function summary(){
- let k=Object.keys(rec.models)[0],i=['C3','C1'].includes(k)?1:0
- $('summary').innerHTML='<p><b>'+esc(rec.overrides.length?'Manual overrides · '+rec.overrides.join(' / '):'Automatic settings')+'</b></p><div class=two>'+names.map((name,j)=>{
-  let r=rec.request.routes[j],h=rec.history[i][j]
-  return '<article><b>'+esc(name)+'</b><p>'+esc(labels[k]||k)+' · '+h.historical_matches+' matches · '+h.historical_visits+' scoring visits · through '+esc(h.last_observation||'—')+'</p>Registered route · '+esc(r.registered)+(r.routeMode==='Manual'?' · Manual '+esc(r.label):'')+'<p>'+models.map(([tag,m])=>esc(labels[tag]||tag)+' · '+esc(m.assignment[j])+' · representative '+(m.assignment[j]==='individual'?'no':'yes')).join('<br>')+'</p></article>'
+const palette={C3:'#006956',A2:'#a94d1a','D+X2':'#1a62ad',M1:'#814b91',C1:'#384755',C2:'#b12554','D+X0':'#867419'}
+const titleFor=k=>k==='C3'?'M3':k, sum=a=>a.reduce((s,x)=>s+x,0)
+function chance(x){
+ if(x===0)return '0%'
+ if(x===1)return '100%'
+ if(x<.00005)return (100*x).toPrecision(3)+'%'
+ return x>.99995?'>99.995%':pct(x)
+}
+function fair(x){return x>0?(1/x<1.005&&x<1?(1/x).toPrecision(8):od(x)):'—'}
+const more=(label,content)=>'<details><summary>'+esc(label)+'</summary>'+content+'</details>'
+function graph(entries,axis){
+ let end=1,peak=0
+ for(let [,p] of entries)p.forEach((y,x)=>{if(y>.0001)end=Math.max(end,x);peak=Math.max(peak,y)})
+ const start=Math.max(0,Math.min(...entries.map(([,p])=>p.findIndex(y=>y>.0001)))-1)
+ const X=i=>46+(i-start)*514/(end-start),Y=y=>154-133*y/peak
+ let s='<div class=legend>'+entries.map(([k])=>'<b style="color:'+palette[k]+'">● '+titleFor(k)+'</b>').join('')+'</div><svg viewBox="0 0 586 188" role=img aria-label="'+esc(axis)+' distribution">'
+ for(let h of [0,.5,1])s+='<path d="M46 '+Y(h*peak)+'H560" stroke="#dce6e3"/><text x="0" y="'+(Y(h*peak)+4)+'">'+Math.round(h*peak*100)+'%</text>'
+ for(let i=start;i<=end;i+=Math.max(1,Math.ceil((end-start)/10)))s+='<text x="'+X(i)+'" y="176" text-anchor="middle">'+i+'</text>'
+ for(let [k,p] of entries.slice().reverse()){
+  let pts=''
+  for(let i=start;i<=end;i++)pts+=X(i)+','+Y(p[i]||0)+' '
+  s+='<polyline fill="none" stroke="'+palette[k]+'" stroke-width="2.6" '+(k==='M1'?'stroke-dasharray="6 4"':'')+' points="'+pts+'"/>'
+ }
+ return s+'</svg><small>'+esc(axis)+' · full tails in the tables below</small>'
+}
+function distribution(entries,label){
+ const n=Math.max(...entries.map(([,p])=>p.length))
+ return graph(entries,label)+more('Full distribution · '+label,table([label,...entries.map(([k])=>titleFor(k))],Array.from({length:n},(_,i)=>[i,...entries.map(([,p])=>chance(p[i]||0))])))
+}
+function countBlock(j,list){
+ if(!list.length)return 'Unavailable for these models. Combined counts require joint simulations.'
+ const laws=list.map(([k,m])=>[k,j===2?m.combined:m.players[j]])
+ let lines=Math.max(...laws.map(([,p])=>p.pmf.length-1),1)
+ return '<div class=metrics>'+laws.map(([k,p])=>'<div style="border-color:'+palette[k]+'"><b>'+titleFor(k)+'</b><strong>'+f(p.mean,3)+'</strong>expected 180s</div>').join('')+'</div>'+
+ table(['Model','Median','Mode','SD','80% interval','95% interval'],laws.map(([k,p])=>[titleFor(k),p.median,p.mode,f(p.sd),p.interval80.join('–'),p.interval95.join('–')]))+
+ distribution(laws.map(([k,p])=>[k,p.pmf]),'180 count')+
+ '<label>Over / under line<select id="line'+j+'" onchange="lineTable('+j+')">'+Array.from({length:lines},(_,i)=>'<option '+(i===Math.min(lines-1,Math.floor(laws[0][1].mean))?'selected':'')+'>'+(i+.5)+'</option>').join('')+'</select></label><div id="odds'+j+'"></div>'
+}
+function lineTable(j){
+ const t=Math.ceil(+v('line'+j))
+ $('odds'+j).innerHTML=table(['Model','Over','Fair odds','Under','Fair odds'],models.filter(([,m])=>j!==2||m.joint).map(([k,m])=>{
+  const p=(j===2?m.combined:m.players[j]).pmf,u=sum(p.slice(0,t)),o=sum(p.slice(t))
+  if(Math.abs(u+o-1)>1e-9)throw Error('Threshold check failed')
+  return [titleFor(k),chance(Math.min(o,1)),fair(Math.min(o,1)),chance(Math.min(u,1)),fair(Math.min(u,1))]
+ }))
+}
+function winner(joint){
+ if(!joint.length)return 'Match winner requires a structural model. Select M3 or M1 where supported.'
+ let [k,m]=joint[0],w=m.winner
+ return '<p class=kicker>'+titleFor(k)+(k==='C3'?' · primary forecast':' · selected comparison')+'</p><div class=row>'+names.map((n,i)=>'<div><b>'+esc(n)+'</b><strong>'+chance(w[i])+'</strong></div>').join('')+'</div><div class=track><div style="width:'+w[0]*100+'%"></div></div><p>'+(w[0]===w[1]?'Evenly matched':esc(names[+(w[1]>w[0])])+' is favoured')+'</p>'+
+ table(['Model',names[0],'Fair odds',names[1],'Fair odds'],joint.map(([t,a])=>[titleFor(t),...a.winner.flatMap(x=>[chance(x),fair(x)])]))+
+ '<small>Fair decimal odds are 1 divided by the unrounded probability. A dash means zero probability in this distribution. M1 is the benchmark.</small>'
+}
+function duration(joint){
+ if(!joint.length)return 'No structural simulation selected. Match scores and margins are unavailable.'
+ const sets=rec.match.mode==='sets',unit=sets?'sets':'legs'
+ let s=table(['Model','Legs',...(sets?['Sets']:[]),'Winning margin · '+unit,'Whitewash',...names.map(n=>n+' · scoring visits')],joint.map(([k,m])=>[titleFor(k),f(m.legs),...(sets?[f(m.sets)]:[]),f(sum(m.correct.map(([a,b,p])=>Math.abs(a-b)*p))),chance(sum(m.correct.map(([a,b,p])=>a*b===0?p:0))),...m.players.map(p=>f(p.visits))]))
+ s+='<small>Mean absolute winning margin. Whitewash means the loser wins no '+unit+'.</small>'
+ for(let u of sets?['leg','set']:['leg'])s+=distribution(joint.map(([k,m])=>[k,m[u+'_pmf']]),'Total '+u+'s')
+ let target=Math.floor(rec.match.bo/2)+1
+ let scores=Array.from({length:target},(_,i)=>[[target,i],[i,target]]).flat()
+ return s+more('Correct score · '+unit+' in player order',table(['A – B',...joint.flatMap(([k])=>[titleFor(k),'Fair odds'])],scores.map(([a,b])=>[a+' – '+b,...joint.flatMap(([,m])=>{let p=m.correct.find(([x,y])=>a===x&&b===y)?.[2]||0;return [chance(p),fair(p)]})])))
+}
+function profiles(joint){
+ return '<p>Snapshot '+esc(rec.snapshot.version)+' · history strictly before '+esc(rec.cutoff)+'</p><div class=two>'+names.map((n,j)=>{
+  let r=rec.request.routes[j],first=models[0][0],h=rec.history[['C3','C1'].includes(first)?1:0][j]
+  let detail=models.map(([k,m])=>{
+   let b=rec.history[['C3','C1'].includes(k)?1:0][j],use=m.assignment[j]!=='individual'
+   return [titleFor(k),b.historical_matches,b.historical_visits,b.last_observation||'—',m.assignment[j],pct(use?b.assigned:b.probability),pct(use?1-b.personal:b.prior_weight),f(b.effective_visits,0)]
+  })
+  let extra=joint.map(([k,m])=>{
+   let b=rec.history[['C3','C1'].includes(k)?1:0][j],use=m.assignment[j]!=='individual',law=use?b.representativeTransition:b.transition
+   return more(titleFor(k)+' · scoring and checkout probabilities','<p>'+esc(use?m.assignment[j]==='R4'?'International profile blended with personal history using 300 prior visits.':'Equal mixture of '+b.donors+' eligible donor profiles.':b.note+' Historical individual propensity uses the frozen hybrid history and recent adjustment.')+'</p><small>Non-opening leg, starting at 501. Checkout probabilities use each legal starting score. Zero includes impossible finishes.</small>'+more('Visit scores from 501',table(['Score','Probability'],law.score.map((p,i)=>[i,chance(p)])))+more('Checkout by starting score',table(['Remaining','Checkout'],law.checkout.map((p,i)=>[i+2,chance(p)]))))
+  }).join('')
+  return '<article><h3>'+esc(n)+'</h3><p>'+titleFor(first)+' · '+h.historical_matches+' matches · '+h.historical_visits+' scoring visits<br>Latest · '+esc(h.last_observation||'No observations')+'</p><p>Verified route · '+esc(r.registered)+(r.registered==='Unavailable'?' · eligibility uncertain, no automatic substitution':'')+'</p>'+detail.map(row=>'<div>'+row[0]+' · '+esc(row[4])+' · '+row[5]+' per scoring visit</div>').join('')+more('History and prior weights',table(['Model','Matches','Visits','Latest','Profile','180 rate','Prior share','Effective visits'],detail)+'<small>Prior share refers to the field prior for individual histories or the representative contribution when substituted. Effective visits describe the underlying individual history.</small>')+extra+'</article>'
  }).join('')+'</div>'
 }
 function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...rec,quotes:rows})]));a.download=rec.id+'.json';a.click()}
@@ -165,17 +273,19 @@ function render(){
  rec.models=Object.fromEntries(rank.filter(k=>rec.models[k]).map(k=>[k,rec.models[k]]))
 
  models=Object.entries(rec.models);names=rec.profiles.map(p=>p.name);$('output').hidden=false;$('title').textContent=names.join(' vs ');$('warnings').textContent=[rec.request.dateOnly?rec.start.slice(0,10):rec.start,rec.match.competition,'BO'+rec.match.bo,...new Set(rec.warnings)].join(' · ')
- summary();$('means').innerHTML=table(['Model',...names,'Combined','Legs','Sets','Core A','Core B','Assignment A / B','History'],models.map(([k,m])=>[labels[k]||k,...m.players.map(p=>f(p.mean,3)),f(m.combined?.mean,3),f(m.legs),rec.match.mode=='sets'?f(m.sets):'—',...m.players.map(p=>f(p.visits)),m.assignment.join(' / '),m.history]))
- $('profiles').innerHTML='<h2>History before '+rec.cutoff+'</h2>'+table(['Player','Scope','Matches','Core visits','Effective','Latest','D rate','Scoring mean','Checkout','Route','Profile','Profile rate','Personal','Population','Donors'],rec.history.flatMap((pp,i)=>pp.map((p,j)=>[p.name,i?'Expanded':'Original',p.historical_matches,p.historical_visits,f(p.effective_visits,0),p.last_observation||'—',pct(p.probability),f(p.ability),pct(p.checkout),p.verified?rec.request.routes[j].path:'Unverified',p.method,pct(p.assigned),pct(p.personal??1-p.prior_weight),pct(p.personal==null?p.prior_weight:1-p.personal),p.donors])))+'<small>Personal share applies to maximum propensity. R4 adds 300 prior visits. Linked profiles use a whole donor. Only C2 and M3 can substitute.</small>'
- opt('target',[...names,...(models.some(([k,m])=>m.combined)?['Combined']:[])]);opt('line',Array.from({length:128},(_,i)=>i+.5));$('line').value=2.5
- $('audit').textContent=JSON.stringify({input:rec.request,profiles:rec.history,seed:rec.seed,parameters:rec.parameters,precision:models.map(([k,m])=>[k,m.count,m.max_probability_se])},null,2)
- $('struct').innerHTML='<h2>Structural outcomes</h2>'+table(['Model',...names.map(n=>n+' · win / fair'),'Most A','Most B','Tie','Max. simulation SE'],models.filter(([k,m])=>m.joint).map(([k,m])=>[labels[k]||k,...m.winner.map(x=>pct(x)+" · "+od(x)),...m.most.map(pct),pct(m.max_probability_se)]))+models.filter(([k,m])=>m.joint).map(([k,m])=>'<details><summary>'+esc(labels[k]||k)+' · duration and correct score</summary>'+['leg_pmf',...(rec.match.mode=='sets'?['set_pmf']:[])].map(x=>table([x,'Probability'],m[x].map((p,i)=>[i,pct(p)]).filter((_,i)=>m[x][i]))).join('')+table(['Score A–B','Probability'],m.correct.map(([a,b,p])=>[a+'–'+b,pct(p)]))+'</details>').join('')
- $('file').value='';$('src').value='';$('price').value='';$('ts').value='';rows=[];$('prices').innerHTML='';$('commitInfo').textContent=rec.fixture+' · '+(rec.request.dateOnly?rec.start.slice(0,10):rec.start)+' · '+(rec.overrides.join(' / ')||'Automatic');$('future').disabled=rec.request.previewOnly||rec.request.dateOnly||new Date(rec.start)<=new Date()||rec.cutoff<'2026-12-17';$('save').disabled=false;$('future').checked=false;$('parent').value=$('reason').value=$('commitMsg').textContent='';laws();$('overview').scrollIntoView()}
-function laws(){let j=$('target').selectedIndex,l=+v('line'),list=models.map(([k,m])=>[k,j==2?m.combined:m.players[j]]).filter(x=>x[1])
- $('stats').innerHTML=table(['Model','Mean','Median','Mode','SD','80%','95%','Over','Fair','Under','Fair'],list.map(([k,p])=>{let u=p.pmf.slice(0,Math.ceil(l)).reduce((a,b)=>a+b,0),o=p.pmf.slice(Math.ceil(l)).reduce((a,b)=>a+b,0);return [labels[k]||k,f(p.mean,3),p.median,p.mode,f(p.sd),p.interval80.join('–'),p.interval95.join('–'),pct(o),od(o),pct(u),od(u)]}))
- let n=Math.max(...list.map(x=>x[1].pmf.length)),a=Math.max(5,...list.map(x=>x[1].pmf.findLastIndex(v=>v>.001))),top=Math.max(...list.flatMap(x=>x[1].pmf)),colors=['#097668','#bc5920','#1664bd','#953f90','#8f8325','#2e435a','#d12250']
- $('chart').innerHTML=!$('overlay').checked?'':'<svg viewBox="0 0 780 210">'+list.map(([k,p],i)=>'<text x="'+(55+i*100)+'" y="18" fill="'+colors[i]+'">'+(labels[k]||k)+'</text><polyline fill="none" stroke="'+colors[i]+'" stroke-width="2.5" points="'+Array.from({length:a+1},(_,u)=>[55+690*u/a,180-140*(p.pmf[u]||0)/top]).join(' ')+'"/>').join('')+Array.from({length:a+1},(_,u)=>'<text x="'+(55+690*u/a)+'" y="201">'+u+'</text>').join('')+'<text y="45">'+f(top*100,0)+'%</text><text y="180">0%</text></svg>'
- $('mass').innerHTML=table(['180s',...list.map(x=>labels[x[0]]||x[0])],Array.from({length:n},(_,i)=>[i,...list.map(x=>pct(x[1].pmf[i]||0))]))}
+ const joint=models.filter(([,m])=>m.joint).sort(([k],[l])=>['C3','M1','C1','C2'].indexOf(k)-['C3','M1','C1','C2'].indexOf(l))
+ $('context').textContent=[rec.match.competition,rec.match.date,'Best of '+rec.match.bo+' '+rec.match.mode,rec.match.mode==='sets'?rec.match.decider+' decider':'',joint.length?rec.request.count.toLocaleString()+' simulations per structural model':'Individual forecasts only'].filter(Boolean).join(' · ')
+ $('manual').textContent=rec.overrides.length?'Manual overrides · '+rec.overrides.join(' / '):'Automatic profiles · default settings'
+ $('winner').innerHTML=winner(joint)
+ for(let j=0;j<3;j++){
+  if(j<2)$('name'+j).textContent=names[j]
+  $('count'+j).innerHTML=countBlock(j,j===2?joint:models)
+  if($('line'+j))lineTable(j)
+ }
+ $('most').innerHTML=joint.length?more('Most 180s',table(['Model',...names,'Tie'],joint.map(([k,m])=>[titleFor(k),...m.most.map(chance)]))):''
+ $('duration').innerHTML=duration(joint);$('profiles').innerHTML=profiles(joint)
+ $('audit').textContent=JSON.stringify({input:rec.request,seed:rec.seed,parameters:rec.parameters,precision:models.map(([k,m])=>[k,m.count,m.max_probability_se])},null,2)
+ $('file').value='';$('src').value='';$('price').value='';$('ts').value='';rows=[];$('prices').innerHTML='';$('commitInfo').textContent=names.join(' vs ')+' · '+(rec.request.dateOnly?rec.start.slice(0,10):rec.start)+' · '+(rec.overrides.join(' / ')||'Automatic');$('future').disabled=rec.request.previewOnly||rec.request.dateOnly||new Date(rec.start)<=new Date()||rec.cutoff<'2026-12-17';$('save').disabled=false;$('future').checked=false;$('parent').value=$('reason').value=$('commitMsg').textContent='';$('overview').scrollIntoView()}
 function marketOptions(keep=false){let m=v('market')=='most';if(!keep)opt('rule',m?['three-way','tie-void']:['half']);opt('sel',m?(v('rule')=='tie-void'?ids:[...ids,'tie']):['over','under']);$('ql').disabled=m}
 async function add(){await prices([...rows,{source:v('src'),captured:v('ts')+'Z',market:v('market'),line:v('ql'),selection:v('sel'),rule:v('rule'),odds:v('price')}]);$('price').value='';$('sel').selectedIndex=($('sel').selectedIndex+1)%$('sel').length}
 async function prices(q){let a=await api('prices',{id:rec.id,rows:q});rows=q;$('prices').innerHTML=!q.length?'':table(['Source','Captured','Market','Line','Rule','Side','Price','Implied','Overround','Normalised','Model','Forecast','Fair','Model − market'],a.flatMap(u=>Object.entries(u.prices).map(([k,x])=>[u.raw.source,u.raw.captured,u.raw.market,u.raw.market=='most'?'—':u.raw.line,u.raw.rule,u.raw.selection,u.raw.odds,pct(u.implied),pct(u.overround),pct(u.normalised),labels[k]||k,pct(x.probability),f(x.fair),pct(x.difference)])))}
